@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'system-ui', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #F5F0E6;
+    color: #1C1510;
+    overscroll-behavior-y: contain;
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body {
+    background-color: #1E1E1E;
+    color: #D4D4D4;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  ::selection {
+    background-color: rgba(43, 98, 232, 0.22);
+  }
+
+  html.dark ::selection {
+    background-color: #264F78;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .pt-safe-top {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  /* Warm frosted glass (light) / flat panel (dark) */
+  .glass {
+    background-color: rgba(251, 247, 239, 0.88);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+  }
+  html.dark .glass {
+    background-color: #252526;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* spring press */
+  .press {
+    transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .press:active {
+    transform: scale(0.96);
+  }
+
+  /* haptic-feel ripple on touch */
+  .tap-ripple {
+    position: relative;
+    overflow: hidden;
+  }
+  .tap-ripple::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease-out;
+  }
+  .tap-ripple:active::after {
+    opacity: 0.07;
+    transition: opacity 0s;
+  }
+
+  /* search highlight — warm amber underline */
+  mark.hl {
+    background: linear-gradient(180deg, transparent 62%, rgba(217, 119, 6, 0.5) 62%);
+    color: inherit;
+    padding: 0 1px;
+    border-radius: 2px;
+  }
+  html.dark mark.hl {
+    background: linear-gradient(180deg, transparent 62%, rgba(217, 119, 6, 0.3) 62%);
+    color: #fde68a;
+  }
+
+  /* swipe row reveal */
+  .swipe-row {
+    touch-action: pan-y;
+    will-change: transform;
+  }
+
+  /* drag handle */
+  .drag-handle {
+    cursor: grab;
+    touch-action: none;
+  }
+  .drag-handle:active {
+    cursor: grabbing;
+  }
+  .dragging {
+    opacity: 0.6;
+    transform: scale(1.02);
+  }
+  .drag-over-top {
+    box-shadow: inset 0 2px 0 0 #2b62e8;
+  }
+  .drag-over-bottom {
+    box-shadow: inset 0 -2px 0 0 #2b62e8;
+  }
+}
+
+/* Audio waveform canvas */
+canvas.waveform {
+  display: block;
+  border-radius: 0.625rem;
+}
+
+/* Custom range input for audio player */
+input[type='range'].audio-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 3px;
+  background: #ddd3c2;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+html.dark input[type='range'].audio-seek {
+  background: #3a3530;
+}
+
+input[type='range'].audio-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d97706;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(28, 21, 16, 0.25);
+}
+
+input[type='range'].audio-seek::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d97706;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 1px 4px rgba(28, 21, 16, 0.25);
+}
+
+html.dark input[type='checkbox'] {
+  accent-color: #2b62e8;
+}
+
+html, body, * {
+  -webkit-tap-highlight-color: transparent;
+}
